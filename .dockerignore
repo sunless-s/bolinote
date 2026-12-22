@@ -1,0 +1,17 @@
+node_modules
+apps/windows-companion/node_modules
+apps/windows-companion/dist
+apps/windows-companion/release
+apps/windows-companion/browsers
+.next
+.cache
+coverage
+*.tsbuildinfo
+.git
+.env
+.env.*
+!.env.example
+!.env.local.example
+data
+bolinote.zip
+*.log

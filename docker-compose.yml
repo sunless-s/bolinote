@@ -1,0 +1,65 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    # The app runs as UID/GID 1000; add the worker's GID for shared data files.
+    group_add:
+      - "1001"
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      BOLINOTE_DATA_DIR: /data
+      TZ: Asia/Kathmandu
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  bot-worker:
+    build:
+      context: .
+      dockerfile: services/bot-worker/Dockerfile
+    restart: unless-stopped
+    init: true
+    # Opt-in only; the current manual-recording workflow does not start a bot.
+    profiles:
+      - meeting-bot
+    # The worker runs as UID/GID 1001; add the app's GID for shared records.
+    group_add:
+      - "1000"
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: production
+      BOLINOTE_DATA_DIR: /data
+      TZ: Asia/Kathmandu
+    volumes:
+      - ./data:/data
+    shm_size: "1gb"
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./services/bot-worker/seccomp_profile.json
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "const fs=require('node:fs');try{const h=JSON.parse(fs.readFileSync('/data/.bot-worker/heartbeat.json','utf8'));process.exit(h.healthy&&Date.now()-h.at<30000?0:1)}catch{process.exit(1)}"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s

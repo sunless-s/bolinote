@@ -1,0 +1,59 @@
+{
+  "name": "bolinote-windows-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BoliNote local meeting companion for Windows",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check:windows": "node scripts/check-windows.mjs",
+    "install:browser": "node scripts/install-browser.mjs",
+    "build:ts": "tsc -p tsconfig.json",
+    "dev": "npm run check:windows && npm run install:browser && npm run build:ts && electron .",
+    "dist": "npm run check:windows && npm run install:browser && npm run build:ts && electron-builder --win nsis",
+    "pack": "npm run install:browser && npm run build:ts && electron-builder --dir"
+  },
+  "dependencies": {
+    "playwright-core": "1.56.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "typescript": "^5.9.3"
+  },
+  "build": {
+    "appId": "ai.bolinote.companion",
+    "productName": "BoliNote Companion",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "renderer.html",
+      "renderer.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "browsers",
+        "to": "browsers"
+      }
+    ],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "BoliNote-Companion-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BoliNote Companion"
+    }
+  }
+}

@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm paper and ink surfaces — a quieter visual home for meeting notes. */
+  --color-night-950: #f4f1e9;
+  --color-night-900: #fffdf8;
+  --color-night-850: #faf7f0;
+  --color-night-800: #eee9dd;
+  --color-night-700: #e1dacd;
+  --color-night-600: #c9c1b3;
+
+  /* Ink-led slate ramp for accessible contrast on light surfaces. */
+  --color-slate-50: #202820;
+  --color-slate-100: #293129;
+  --color-slate-200: #353d35;
+  --color-slate-300: #485149;
+  --color-slate-400: #5e675f;
+  --color-slate-500: #70786f;
+  --color-slate-600: #7e867c;
+  --color-slate-700: #969d93;
+  --color-slate-800: #b0b6ac;
+  --color-slate-900: #cbd0c7;
+  --color-slate-950: #e0e3dc;
+
+  /* Forest green is the primary action color; clay is the secondary accent. */
+  --color-indigo-50: #f1f4ef;
+  --color-indigo-100: #e7ede5;
+  --color-indigo-200: #52694f;
+  --color-indigo-300: #506a52;
+  --color-indigo-400: #557258;
+  --color-indigo-500: #5e7b61;
+  --color-indigo-600: #49664d;
+  --color-indigo-700: #3c5541;
+  --color-indigo-800: #304437;
+  --color-indigo-900: #27392f;
+  --color-indigo-950: #1d2d24;
+
+  --color-violet-50: #f8f0e9;
+  --color-violet-100: #f0e2d5;
+  --color-violet-200: #8a583d;
+  --color-violet-300: #8a583d;
+  --color-violet-400: #985f42;
+  --color-violet-500: #a46a4a;
+  --color-violet-600: #88543a;
+  --color-violet-700: #714631;
+  --color-violet-800: #5b3929;
+  --color-violet-900: #472d22;
+  --color-violet-950: #35221b;
+
+  --color-emerald-50: #f0f5ed;
+  --color-emerald-100: #e4eddf;
+  --color-emerald-200: #466849;
+  --color-emerald-300: #416746;
+  --color-emerald-400: #4e7955;
+  --color-emerald-500: #5d8962;
+  --color-emerald-600: #426c4a;
+  --color-emerald-700: #35583e;
+  --color-emerald-800: #2b4733;
+  --color-emerald-900: #22392b;
+  --color-emerald-950: #192c21;
+
+  --color-rose-50: #fff2ef;
+  --color-rose-100: #fce6e1;
+  --color-rose-200: #873c35;
+  --color-rose-300: #873c35;
+  --color-rose-400: #a1483e;
+  --color-rose-500: #b9584c;
+  --color-rose-600: #a3443a;
+  --color-rose-700: #85362f;
+  --color-rose-800: #6b2b26;
+  --color-rose-900: #55231f;
+  --color-rose-950: #3e1917;
+
+  --color-amber-50: #fbf5e8;
+  --color-amber-100: #f4e7c8;
+  --color-amber-200: #76531d;
+  --color-amber-300: #805b22;
+  --color-amber-400: #946c29;
+  --color-amber-500: #ad7b2c;
+  --color-amber-600: #946820;
+  --color-amber-700: #795319;
+  --color-amber-800: #624216;
+  --color-amber-900: #4d3513;
+  --color-amber-950: #39270f;
+
+  --font-sans:
+    "Inter", "Aptos", "SF Pro Text", "Segoe UI", "Noto Sans",
+    "Noto Sans Devanagari", "Nirmala UI", "Hind", "Mangal", ui-sans-serif,
+    system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-serif:
+    "Iowan Old Style", Baskerville, "Palatino Linotype",
+    "Noto Serif Devanagari", "Noto Serif", Georgia, "Times New Roman", serif;
+
+  --radius-xl: 0.85rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-night-950);
+  color: var(--color-slate-200);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* A faint warm wash; the page remains mostly paper, not a gradient canvas. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    52rem 22rem at 92% -12rem,
+    rgb(163 106 74 / 0.055),
+    transparent 68%
+  );
+}
+
+/* Consistent, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-night-600) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-night-600);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #60745d;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(163 106 74 / 0.2);
+}
+
+/* Recording status dot */
+@keyframes rec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.animate-rec-pulse {
+  animation: rec-pulse 1.2s ease-in-out infinite;
+}
+
+/* Indeterminate progress bar for the processing state */
+@keyframes indeterminate-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+.animate-indeterminate {
+  animation: indeterminate-slide 1.4s ease-in-out infinite;
+}
+
+/*
+ * Print support: when the minutes tab is on screen and the user prints, only
+ * the minutes sheet is shown, in a clean paper style. The :has() scoping
+ * means printing from any other tab (Ctrl+P) still prints the page normally
+ * instead of producing a blank sheet.
+ */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body::before {
+    display: none !important;
+  }
+  body:has(#minutes-sheet) * {
+    visibility: hidden;
+  }
+  body:has(#minutes-sheet) #minutes-sheet,
+  body:has(#minutes-sheet) #minutes-sheet * {
+    visibility: visible;
+  }
+  body:has(#minutes-sheet) #minutes-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    font-size: 12pt;
+    line-height: 1.7;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

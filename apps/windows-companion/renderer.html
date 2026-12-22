@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>BoliNote Companion</title>
+    <style>
+      :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; background: #070b17; color: #e5eaf5; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: radial-gradient(50rem 24rem at 50% -10rem, #252653 0, transparent 70%), #070b17; }
+      main { width: min(760px, calc(100% - 36px)); margin: 0 auto; padding: 36px 0 48px; }
+      .top { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+      .logo { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #385b59; border-radius: 16px; color: #6ee7b7; background: #12312b; font-size: 20px; font-weight: 800; }
+      h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+      .sub { margin: 5px 0 0; color: #8c98ad; font-size: 13px; }
+      .card { border: 1px solid #25304a; border-radius: 18px; background: rgba(13, 19, 37, .92); padding: 22px; margin-top: 14px; box-shadow: 0 18px 50px #02040b36; }
+      h2 { margin: 0 0 8px; font-size: 15px; }
+      p { color: #9ba6b9; font-size: 13px; line-height: 1.65; }
+      label { display: block; margin: 14px 0 6px; color: #b7c1d3; font-size: 12px; font-weight: 600; }
+      input[type="url"], input[type="text"] { width: 100%; border: 1px solid #2b3652; border-radius: 10px; background: #080e1e; color: #eef2ff; padding: 11px 12px; outline: none; font: inherit; font-size: 13px; }
+      input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px #6366f126; }
+      button { border: 1px solid transparent; border-radius: 10px; background: #4f46e5; color: white; padding: 10px 14px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s; }
+      button:hover { background: #625cf0; }
+      button:disabled { opacity: .45; cursor: not-allowed; }
+      button.secondary { background: #18223a; border-color: #2b3652; color: #c5cee0; }
+      button.secondary:hover { background: #202d4a; }
+      .row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+      .row > button { flex: 0 0 auto; }
+      .check { display: flex; align-items: center; gap: 9px; margin-top: 13px; color: #aeb9cc; font-size: 12px; font-weight: 500; }
+      .check input { accent-color: #6366f1; }
+      .status { display: flex; align-items: center; gap: 9px; border-radius: 12px; border: 1px solid #293450; background: #0a1020; padding: 12px 13px; color: #c3ccdc; font-size: 12px; }
+      .dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 999px; background: #64748b; }
+      .dot.online { background: #34d399; box-shadow: 0 0 12px #34d39980; }
+      .dot.recording { background: #fb7185; box-shadow: 0 0 12px #fb718580; animation: pulse 1.2s infinite; }
+      .muted { color: #77839a; font-size: 11px; }
+      .notice { min-height: 20px; margin-top: 10px; color: #9ba6b9; font-size: 12px; line-height: 1.5; }
+      .notice.bad { color: #fda4af; }
+      .notice.good { color: #6ee7b7; }
+      .tip { border-left: 2px solid #6366f1; padding-left: 12px; margin-top: 16px; color: #96a2b6; font-size: 12px; line-height: 1.7; }
+      .foot { margin-top: 20px; text-align: center; color: #5e6a81; font-size: 10px; }
+      @keyframes pulse { 50% { opacity: .35; } }
+      @media (max-width: 520px) { main { width: min(100% - 24px, 760px); padding-top: 24px; } .card { padding: 17px; } .row { align-items: stretch; flex-direction: column; } .row > button { width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div class="logo" aria-hidden="true">B</div>
+        <div>
+          <h1>BoliNote Companion</h1>
+          <p class="sub">Private meeting capture on this Windows PC</p>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="pair-title">
+        <h2 id="pair-title">Connect to your BoliNote workspace</h2>
+        <p>Open BoliNote in your browser, choose <b>Pair a Windows PC</b>, then enter the one-time code below. The device token is stored encrypted by Windows on this computer.</p>
+        <form id="pair-form">
+          <label for="server-url">BoliNote website URL</label>
+          <input id="server-url" type="url" placeholder="https://your-bolinote-site.example" autocomplete="url" required />
+          <label for="pair-code">One-time pairing code</label>
+          <input id="pair-code" type="text" inputmode="text" autocomplete="one-time-code" maxlength="24" placeholder="ABCD-EFGH-JKLM-NPQR" required />
+          <div class="row">
+            <button id="pair-button" type="submit">Pair this PC</button>
+            <button id="unpair-button" class="secondary" type="button">Unpair this PC</button>
+          </div>
+        </form>
+        <div id="pair-status" class="notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="audio-title">
+        <h2 id="audio-title">Allow local audio capture</h2>
+        <p>System playback is captured through Windows loopback. Recording begins only while the companion is actively in a meeting and is written to your Documents folder.</p>
+        <label class="check"><input id="include-mic" type="checkbox" checked /> Include my microphone in the local recording</label>
+        <div class="row">
+          <button id="enable-audio" type="button">Enable audio capture</button>
+          <button id="disable-audio" class="secondary" type="button" disabled>Disable</button>
+        </div>
+        <div id="audio-status" class="notice" role="status" aria-live="polite">Audio capture is not enabled.</div>
+        <p class="tip">The companion joins with its microphone and camera off. If microphone capture is enabled here, that input is recorded locally for transcription but is not sent by the companion into the meeting. System loopback can include other sounds playing on this PC.</p>
+      </section>
+
+      <section class="card" aria-labelledby="state-title">
+        <h2 id="state-title">Companion status</h2>
+        <div class="status"><span id="status-dot" class="dot"></span><span id="agent-status">Not connected</span></div>
+        <p id="recording-folder" class="muted"></p>
+        <p class="tip">Original audio remains on this PC. Audio is sent to Groq for transcription; the transcript is sent to Gemini for cleanup and analysis. Live meeting joining and Windows capture need to be validated on this PC before relying on them.</p>
+      </section>
+      <div class="foot">BoliNote · Your companion never receives the Groq or Gemini API keys.</div>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>
